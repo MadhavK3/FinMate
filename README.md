@@ -1,49 +1,65 @@
 <div align="center">
 
-<img src="frontend/assets/icons/app_icon.png" alt="FinMate Logo" width="96" />
+<img src="frontend/assets/icons/app_icon.png" alt="FinMate Logo" width="110" />
 
 # FinMate
 
-**AI-Powered Personal Finance & Investing Assistant**
+**Your AI-Powered Personal Finance & Investing Companion**
 
-[![Built in 2nd Year](https://img.shields.io/badge/Built%20in-2nd%20Year-8A2BE2?style=for-the-badge)](README.md)
+Built with **Flutter**, **FastAPI**, and **Google Gemini** — *Created in 2nd Year*
+
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev/)
 [![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://aistudio.google.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
-[About](#-about-the-project) • [Features](#-features) • [Architecture](#-architecture) • [Quick Start](#-quick-start) • [API](#-api-endpoints) • [Docs](#-additional-documentation)
+[About](#-about-the-project) •
+[Features](#-features) •
+[Architecture](#-architecture) •
+[Quick Start](#-quick-start) •
+[API](#-local-urls--api-endpoints) •
+[Docs](#-additional-documentation)
 
 </div>
 
 ---
 
-## 📖 About the Project
+## 💡 About the Project
 
-**FinMate** is a cross-platform personal finance and investing assistant built during my **2nd year** (originally developed for an ideathon).
+**FinMate** is a full-stack personal finance and investing assistant **built during my 2nd year** (originally developed as an ideathon project) with the goal of making money management intuitive, automated, and accessible—especially for students and young earners.
 
-Managing everyday expenses, tracking budgets, monitoring investments, and understanding spending habits often means juggling multiple disconnected tools. FinMate brings these workflows together into a single **Flutter** application backed by a **Python FastAPI** service and **Google Gemini**—combining local-first expense tracking, Android bank SMS auto-import, interactive analytics, and conversational AI financial guidance.
+Managing expenses across multiple apps, manually logging every transaction, and figuring out where money actually goes can be overwhelming. FinMate brings everything together in one place:
 
-### What FinMate Solves
-- **Frictionless Expense Logging:** Automatically parse bank transaction SMS messages on Android or log expenses manually with receipt capture.
-- **Actionable Financial Clarity:** Visualize spending patterns, category budgets, savings goals, and portfolio performance in one place.
-- **Conversational AI Guidance:** Ask natural-language questions about your finances, get spending summaries, and receive daily AI-generated financial tips.
-- **Portable Reports:** Export structured financial data to Excel (`.xlsx`) and CSV with one click.
+- **Unified Money Hub:** Track daily expenses, manage category budgets, monitor savings goals, and keep an eye on your investment portfolio from a single dashboard.
+- **Smart Automation:** On Android, FinMate can parse bank SMS alerts to auto-import transactions, reducing manual entry.
+- **AI-First Guidance:** Powered by **Google Gemini** via a FastAPI backend, FinMate provides conversational financial Q&A, spending summaries, and daily AI-generated financial tips.
+- **Cross-Platform & Privacy-Aware:** Runs on Android, Web, and Windows Desktop with local SQLite storage and biometric/local authentication support.
 
 ---
 
 ## ✨ Features
 
-| Category | Capabilities |
-| --- | --- |
-| **📊 Dashboard & Analytics** | Interactive spending charts (`fl_chart`, `syncfusion_flutter_charts`), category breakdowns, and real-time financial metrics |
-| **💸 Expense Tracking** | Multi-category expense logging, search & filtering, receipt scanning, and **Android SMS auto-import** |
-| **🎯 Budgets & Goals** | Category spending limits, budget tracking, and personal financial goal progress |
-| **📈 Investment Portfolio** | Multi-asset tracking, allocation views, and profit/loss performance monitoring |
-| **🤖 AI Finance Assistant** | Google Gemini–powered chat (`/chat`), automated spending summaries (`/view-summary`), and daily AI tips (`/daily-tip`) |
-| **📤 Export & Reporting** | One-click report generation and download in **Excel (`.xlsx`)** and **CSV** formats |
-| **🔐 Security & UI** | Material Design 3, Light/Dark themes, local SQLite persistence (`sqflite`), and biometric/local auth (`local_auth`) |
+### 📊 Dashboard & Analytics
+- **Visual Overview:** Real-time financial metrics, spending trends, and category breakdowns powered by `fl_chart` and `syncfusion_flutter_charts`.
+- **Spending Summaries:** Generate structured summaries of your expenses via the backend `/view-summary` endpoint.
+- **Modern Material 3 UI:** Clean card-based layouts with smooth animations, responsive navigation (desktop sidebar + mobile bottom bar), and Light/Dark theme support.
+
+### 💸 Expense Tracking & Smart Import
+- **Multi-Category Logging:** Track and filter expenses by date, category, and amount.
+- **SMS Auto-Import (Android):** Automatically detects and extracts expense details from bank transaction SMS messages.
+- **Receipt Capture:** Camera and image picker integration for attaching receipts.
+- **Excel & CSV Exports:** Export transaction reports directly to `.xlsx` and `.csv` formats.
+
+### 📈 Budgets, Goals & Investments
+- **Budget Tracking:** Set monthly spending limits per category and monitor utilization.
+- **Financial Goals:** Create savings targets and track progress over time.
+- **Investment Portfolio:** Track holdings, asset allocation, and profit/loss performance.
+
+### 🤖 AI Finance Assistant
+- **Gemini-Powered Chat:** Ask questions about your spending, get budgeting advice, or explore financial concepts through `/chat`.
+- **Daily AI Tips:** Receive scheduled daily financial tip notifications generated via `/daily-tip`.
 
 ---
 
@@ -51,21 +67,21 @@ Managing everyday expenses, tracking budgets, monitoring investments, and unders
 
 ```mermaid
 flowchart LR
-    User(["User (Web / Windows / Android)"]) --> Flutter["Flutter Frontend (Dart / Provider)"]
-    Flutter -->|"Local Storage"| SQLite[("SQLite (sqflite)")]
-    Flutter -->|"Android Only"| SMS["SMS Auto-Import Service"]
-    Flutter -->|"REST API (HTTP)"| FastAPI["FastAPI Backend (Python)"]
-    FastAPI -->|"Prompts & Summaries"| Gemini["Google Gemini API"]
-    FastAPI -->|"Report Generation"| Export["Pandas & OpenPyXL (.xlsx / .csv)"]
+    A["Flutter Frontend<br/>(Android / Web / Windows)"] -->|REST API| B["FastAPI Backend<br/>(Python + Uvicorn)"]
+    A -->|Local Persistence| C["SQLite & SharedPreferences"]
+    B -->|Prompts & Insights| D["Google Gemini API"]
+    B -->|Reports| E["Excel / CSV Export<br/>(Pandas + OpenPyXL)"]
 ```
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** Flutter, Dart (`^3.8.1`), Provider, `fl_chart`, `syncfusion_flutter_charts`, `sqflite`, `local_auth`, `flutter_local_notifications`
-- **Backend:** Python 3.8+, FastAPI, Uvicorn, `google-generativeai`, Pandas, OpenPyXL, `python-dotenv`
-- **AI Engine:** Google Gemini API
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | Flutter, Dart (`^3.8.1`), Provider, `fl_chart`, `syncfusion_flutter_charts`, `sqflite`, `local_auth`, `flutter_local_notifications` |
+| **Backend** | Python 3.8+, FastAPI, Uvicorn, `google-generativeai`, Pandas, OpenPyXL, `python-dotenv` |
+| **AI Engine** | Google Gemini API |
 
 ---
 
@@ -73,33 +89,33 @@ flowchart LR
 
 ```text
 FinMate/
-├── backend/                  # FastAPI server & Gemini integration
-│   ├── main.py               # API routes, AI chat, daily tips, Excel/CSV export
-│   ├── config.py             # Environment & Gemini API configuration
-│   ├── requirements.txt      # Python dependencies
-│   ├── data/                 # Backend data files
-│   └── tips/                 # Financial tips assets
-├── frontend/                 # Cross-platform Flutter app
+├── backend/                    # FastAPI server & Gemini integration
+│   ├── main.py                 # API routes, AI chat, daily tips, Excel/CSV export
+│   ├── config.py               # Environment & Gemini API configuration
+│   ├── requirements.txt        # Python dependencies
+│   ├── data/                   # Backend data files
+│   └── tips/                   # Financial tips assets
+├── frontend/                   # Cross-platform Flutter app
 │   ├── lib/
-│   │   ├── main.dart         # App entry point
-│   │   ├── models/           # Data models
-│   │   ├── providers/        # State management
-│   │   ├── screens/          # Dashboard, Expenses, Budgets, Goals, Portfolio, Auth, etc.
-│   │   ├── services/         # Auth, SQLite database, notifications, SMS import
-│   │   └── widgets/          # Reusable UI components
-│   ├── assets/icons/         # App icon assets
-│   ├── pubspec.yaml          # Flutter dependencies
-│   └── FEATURES.md           # Detailed feature documentation
-├── setup.bat                 # Windows one-time environment setup
-├── start.bat                 # Launch both backend and frontend on Windows
-├── start_backend.bat         # Launch FastAPI backend only (Windows)
-├── start_flutter.bat         # Interactive platform launcher for Flutter (Windows)
-├── start_flutter_android.bat # Launch Android emulator & Flutter app (Windows)
-├── ANDROID_SETUP.md          # Android emulator & device setup guide
-├── CONTRIBUTING.md           # Contribution guidelines
-├── SECURITY.md               # Security policy
-├── CHANGELOG.md              # Version history
-└── LICENSE                   # MIT License
+│   │   ├── main.dart           # App entry point & theme configuration
+│   │   ├── models/             # Data models
+│   │   ├── providers/          # State management (AppState, ThemeNotifier, NavigationState)
+│   │   ├── screens/            # Dashboard, Expenses, Analytics, Budgets, Goals, Portfolio, Auth
+│   │   ├── services/           # Auth, SQLite database, notifications, SMS import
+│   │   └── widgets/            # Reusable UI components
+│   ├── assets/icons/           # App icons (app_icon.png)
+│   ├── pubspec.yaml            # Flutter dependencies
+│   └── FEATURES.md             # Detailed feature documentation
+├── setup.bat                   # Windows one-time environment setup
+├── start.bat                   # Launch both backend and frontend on Windows
+├── start_backend.bat           # Launch FastAPI backend only (Windows)
+├── start_flutter.bat           # Interactive platform launcher for Flutter (Windows)
+├── start_flutter_android.bat   # Launch Android emulator & Flutter app (Windows)
+├── ANDROID_SETUP.md            # Android emulator & device setup guide
+├── CONTRIBUTING.md             # Contribution guidelines
+├── SECURITY.md                 # Security policy
+├── CHANGELOG.md                # Version history
+└── LICENSE                     # MIT License
 ```
 
 ---
@@ -133,7 +149,7 @@ cd FinMate
 
 ### 2. Windows (Automated Scripts)
 
-Run initial setup (creates the Python virtual environment, installs backend packages, and runs `flutter pub get`):
+Run the one-time setup script (creates the Python virtual environment, installs backend packages, and runs `flutter pub get`):
 
 ```powershell
 .\setup.bat
@@ -145,15 +161,12 @@ Start both the FastAPI backend and Flutter frontend:
 .\start.bat
 ```
 
-Individual launchers are also available on Windows:
+Or launch components individually on Windows:
 - `.\start_backend.bat` — Starts the FastAPI backend on `http://localhost:8000`
 - `.\start_flutter.bat` — Prompts to run Flutter on Windows Desktop, Android Emulator, or Chrome
 - `.\start_flutter_android.bat` — Launches the Android emulator and runs the app
 
 ### 3. Manual Setup (Windows / macOS / Linux)
-
-<details>
-<summary><b>Click to expand manual setup instructions</b></summary>
 
 **Backend:**
 ```bash
@@ -178,13 +191,15 @@ flutter run -d chrome
 ```
 *(Or run `flutter run -d web-server --web-port=3000` to serve on port `3000`, or `flutter run` for a connected mobile/desktop device.)*
 
-</details>
-
 ---
 
-## 🌐 API Endpoints
+## 🌐 Local URLs & API Endpoints
 
-Once the backend is running (`http://localhost:8000`), interactive Swagger documentation is available at `http://localhost:8000/docs`.
+Once the backend is running:
+
+- **Backend API:** `http://localhost:8000`
+- **Interactive API Docs (Swagger UI):** `http://localhost:8000/docs`
+- **Health Check:** `http://localhost:8000/health`
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
