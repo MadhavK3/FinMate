@@ -5,3 +5,11 @@ python-dotenv
 pandas
 openpyxl
 python-multipart
+sqlalchemy
+python-jose[cryptography]
+passlib[bcrypt]
+yfinance
+pydantic-settings
+pytest
+httpx
+ruff
