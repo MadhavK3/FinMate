@@ -57,7 +57,7 @@ dependencies:
   shimmer: ^3.0.0
   
   # Image features
-  image_picker: ^1.1.2
+  image_picker: ^1.2.4
   
   # Financial & Analytics
   sqflite: ^2.3.3
