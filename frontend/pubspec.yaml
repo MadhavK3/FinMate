@@ -44,6 +44,7 @@ dependencies:
   csv: ^6.0.0
   share_plus: ^11.1.0
   flutter_local_notifications: ^19.4.1
+  timezone: ^0.10.0
   
   # Security & Authentication
   local_auth: ^2.1.8

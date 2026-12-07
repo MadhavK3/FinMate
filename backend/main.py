@@ -15,7 +15,16 @@ import io
 # Load environment variables
 load_dotenv()
 
-app = FastAPI()
+app = FastAPI(title="FinMate API", version="1.0.0")
+
+# Initialize database tables and mount real auth + finance routers
+from backend.database import Base, engine
+from backend.auth import router as auth_router
+from backend.routers.finance import router as finance_router
+
+Base.metadata.create_all(bind=engine)
+app.include_router(auth_router)
+app.include_router(finance_router)
 
 # Configure CORS
 app.add_middleware(
