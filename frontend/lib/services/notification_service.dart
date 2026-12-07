@@ -9,37 +9,38 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
   bool _initialized = false;
 
-  Future<void> init() async {
-    if (_initialized) return;
+  Future<bool> init() async {
+    if (_initialized) return true;
     tz.initializeTimeZones();
 
     const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
     const settings = InitializationSettings(android: androidSettings);
     await _plugin.initialize(settings);
     _initialized = true;
+    return true;
   }
 
-  Future<void> initialize() => init();
+  static Future<bool> initialize() => instance.init();
 
-  Future<bool> requestPermissions() async {
-    await init();
-    final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+  static Future<bool> requestPermissions() async {
+    await instance.init();
+    final android = instance._plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     return (await android?.requestNotificationsPermission()) ?? true;
   }
 
-  Future<bool> isDailyNotificationsEnabled() async => true;
+  static Future<bool> isDailyNotificationsEnabled() async => true;
 
-  Future<void> enableDailyNotifications() async {
-    await init();
+  static Future<void> enableDailyNotifications() async {
+    await instance.init();
   }
 
-  Future<void> disableDailyNotifications() async {
-    await _plugin.cancelAll();
+  static Future<void> disableDailyNotifications() async {
+    await instance._plugin.cancelAll();
   }
 
-  Future<void> ensurePermissionThenTest() async {
+  static Future<void> ensurePermissionThenTest() async {
     await requestPermissions();
-    await scheduleReminder(
+    await instance.scheduleReminder(
       id: 9999,
       title: 'FinMate Reminder',
       body: 'Notifications are active and working.',
