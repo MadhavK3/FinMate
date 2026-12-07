@@ -49,7 +49,7 @@ dependencies:
   # Security & Authentication
   local_auth: ^2.1.8
   flutter_secure_storage: ^9.2.2
-  crypto: ^3.0.3
+  crypto: ^3.0.8
   
   # Enhanced UI Components
   animations: ^2.0.11
