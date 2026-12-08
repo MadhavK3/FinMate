@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/transaction.dart';
 import 'expense_form.dart';
 import '../screens/investment_portfolio_screen.dart';
@@ -16,7 +16,7 @@ class QuickActionsWidget extends StatelessWidget {
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: Theme.of(context).dividerColor.withOpacity(.35),
+          color: Theme.of(context).dividerColor.withValues(alpha: .35),
         ),
       ),
       child: Column(
@@ -140,15 +140,15 @@ class _ActionTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          color: color.withOpacity(.07),
-          border: Border.all(color: color.withOpacity(.22)),
+          color: color.withValues(alpha: .07),
+          border: Border.all(color: color.withValues(alpha: .22)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             CircleAvatar(
               radius: 18,
-              backgroundColor: color.withOpacity(.85),
+              backgroundColor: color.withValues(alpha: .85),
               child: Icon(icon, size: 20, color: Colors.white),
             ),
             const SizedBox(height: 6),

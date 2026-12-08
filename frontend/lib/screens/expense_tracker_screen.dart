@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'dart:convert';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import '../models/transaction.dart';
@@ -18,9 +20,41 @@ class ExpenseTrackerScreen extends StatefulWidget {
 
 class _ExpenseTrackerScreenState extends State<ExpenseTrackerScreen>
     with TickerProviderStateMixin {
-  final List<Transaction> _transactions = [
-    // Initial sample transaction (can be removed later)
-  ];
+  static const String _transactionsStorageKey = 'saved_transactions';
+  final List<Transaction> _transactions = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTransactions();
+  }
+
+  Future<void> _loadTransactions() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_transactionsStorageKey);
+    if (raw == null || raw.isEmpty) return;
+    try {
+      final List<dynamic> decoded = jsonDecode(raw) as List<dynamic>;
+      final loaded = decoded
+          .map((item) => Transaction.fromJson(item as Map<String, dynamic>))
+          .toList();
+      if (mounted) {
+        setState(() {
+          _transactions
+            ..clear()
+            ..addAll(loaded);
+        });
+      }
+    } catch (_) {
+      // Ignore malformed stored transactions
+    }
+  }
+
+  Future<void> _saveTransactions() async {
+    final prefs = await SharedPreferences.getInstance();
+    final encoded = jsonEncode(_transactions.map((t) => t.toJson()).toList());
+    await prefs.setString(_transactionsStorageKey, encoded);
+  }
 
   String _selectedCategory = 'All';
   final List<String> _categories = [
@@ -119,7 +153,7 @@ class _ExpenseTrackerScreenState extends State<ExpenseTrackerScreen>
               end: Alignment.bottomRight,
               colors: [
                 Theme.of(context).primaryColor,
-                Theme.of(context).primaryColor.withOpacity(0.8),
+                Theme.of(context).primaryColor.withValues(alpha: 0.8),
               ],
             ),
           ),
@@ -128,7 +162,7 @@ class _ExpenseTrackerScreenState extends State<ExpenseTrackerScreen>
               Text(
                 'Current Balance',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.9),
+                  color: Colors.white.withValues(alpha: 0.9),
                   fontSize: 16,
                 ),
               ),
@@ -154,7 +188,7 @@ class _ExpenseTrackerScreenState extends State<ExpenseTrackerScreen>
                   Container(
                     width: 1,
                     height: 40,
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                   ),
                   _buildBalanceItem(
                     'Expense',
@@ -191,6 +225,7 @@ class _ExpenseTrackerScreenState extends State<ExpenseTrackerScreen>
             child: ExpenseFormWidget(
               onSave: (tx) {
                 setState(() => _transactions.add(tx));
+                _saveTransactions();
                 Navigator.pop(context);
               },
             ),
@@ -212,6 +247,7 @@ class _ExpenseTrackerScreenState extends State<ExpenseTrackerScreen>
         return;
       }
       setState(() => _transactions.addAll(imported));
+      await _saveTransactions();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -248,7 +284,7 @@ class _ExpenseTrackerScreenState extends State<ExpenseTrackerScreen>
             Text(
               label,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.9),
+                color: Colors.white.withValues(alpha: 0.9),
                 fontSize: 14,
               ),
             ),
@@ -356,7 +392,7 @@ class _ExpenseTrackerScreenState extends State<ExpenseTrackerScreen>
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(

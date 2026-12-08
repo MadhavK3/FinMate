@@ -2,9 +2,16 @@ from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 import os
+import sys
+from pathlib import Path
 import json
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 import re
 from typing import Optional, List, Dict
 from dotenv import load_dotenv
@@ -303,16 +310,14 @@ async def chat_with_gemini(request: ChatRequest):
         if not GEMINI_API_KEY:
             raise HTTPException(status_code=500, detail="Gemini API key not configured")
         
-        # Initialize the model
-        model = genai.GenerativeModel('gemini-2.5-flash-lite')
-        
-        # Generate response
-        response = model.generate_content(
-            request.message,
-            generation_config=genai.types.GenerationConfig(
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        response = client.models.generate_content(
+            model="gemini-2.5-flash-lite",
+            contents=request.message,
+            config=types.GenerateContentConfig(
                 max_output_tokens=request.max_tokens,
                 temperature=request.temperature,
-            )
+            ),
         )
         
         ai_response = response.text

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 class NotificationsScreen extends StatefulWidget {
@@ -267,7 +267,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           side: notification.isRead
               ? BorderSide.none
               : BorderSide(
-                  color: Theme.of(context).primaryColor.withOpacity(0.3),
+                  color: Theme.of(context).primaryColor.withValues(alpha: 0.3),
                   width: 1,
                 ),
         ),
@@ -284,7 +284,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   decoration: BoxDecoration(
                     color: _getNotificationTypeColor(
                       notification.type,
-                    ).withOpacity(0.1),
+                    ).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(
@@ -572,7 +572,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor.withOpacity(0.1),
+            color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(icon, color: Theme.of(context).primaryColor, size: 20),
@@ -584,7 +584,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           onChanged: (newValue) {
             setState(() => _categoryToggles[title] = newValue);
           },
-          activeColor: Theme.of(context).primaryColor,
+          activeThumbColor: Theme.of(context).primaryColor,
         ),
       ),
     );

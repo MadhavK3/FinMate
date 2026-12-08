@@ -1,6 +1,6 @@
 fastapi
 uvicorn[standard]
-google-generativeai
+google-genai
 python-dotenv
 pandas
 openpyxl
@@ -10,6 +10,7 @@ python-jose[cryptography]
 passlib[bcrypt]
 yfinance
 pydantic-settings
+email-validator
 pytest
 httpx
 ruff

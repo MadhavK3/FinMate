@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import '../models/transaction.dart';
 
@@ -189,8 +189,8 @@ class _ExpenseFormWidgetState extends State<ExpenseFormWidget> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: isSelected
-              ? color.withOpacity(0.1)
-              : Colors.grey.withOpacity(0.1),
+              ? color.withValues(alpha: 0.1)
+              : Colors.grey.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? color : Colors.grey.shade300,
@@ -264,7 +264,7 @@ class _ExpenseFormWidgetState extends State<ExpenseFormWidget> {
         : _categories;
 
     return DropdownButtonFormField<String>(
-      value: categories.contains(_selectedCategory)
+      initialValue: categories.contains(_selectedCategory)
           ? _selectedCategory
           : categories.first,
       decoration: InputDecoration(

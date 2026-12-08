@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart'
     show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:http/http.dart' as http;
@@ -20,14 +20,10 @@ import 'providers/theme_notifier.dart';
 import 'providers/navigation_state.dart';
 
 String _backendHost() {
-  if (kIsWeb) return 'localhost';
-  switch (defaultTargetPlatform) {
-    case TargetPlatform.android:
-      // Android emulator (Android Studio AVD) uses 10.0.2.2 to reach host machine
-      return '10.0.2.2';
-    default:
-      return 'localhost';
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    return '10.0.2.2';
   }
+  return '127.0.0.1';
 }
 
 String backendBaseUrl() => 'http://${_backendHost()}:8000';
@@ -572,9 +568,9 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -670,7 +666,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                     color: Theme.of(context).cardColor,
                     boxShadow: [
                       BoxShadow(
-                        color: Theme.of(context).shadowColor.withOpacity(0.1),
+                        color: Theme.of(context).shadowColor.withValues(alpha: 0.1),
                         blurRadius: 4,
                         offset: const Offset(2, 0),
                       ),
@@ -749,8 +745,8 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(
                   color: isDark
-                      ? Colors.white.withOpacity(0.06)
-                      : Colors.white.withOpacity(0.12),
+                      ? Colors.white.withValues(alpha: 0.06)
+                      : Colors.white.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -800,7 +796,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
             'Finance Enthusiast',
             style: TextStyle(
               fontSize: 14,
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
             ),
           ),
 
@@ -866,7 +862,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               color: isDark
-                  ? const Color(0xFF2D4A22).withOpacity(0.5)
+                  ? const Color(0xFF2D4A22).withValues(alpha: 0.5)
                   : const Color(0xFFFFF3CD),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
@@ -903,7 +899,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
           const SizedBox(height: 12),
 
           // Level Progress
-          Container(
+          SizedBox(
             width: double.infinity,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -918,7 +914,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                         fontWeight: FontWeight.w500,
                         color: Theme.of(
                           context,
-                        ).colorScheme.onSurface.withOpacity(0.6),
+                        ).colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
                     ),
                     Text(
@@ -927,7 +923,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                         fontSize: 12,
                         color: Theme.of(
                           context,
-                        ).colorScheme.onSurface.withOpacity(0.6),
+                        ).colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
                     ),
                   ],
@@ -937,7 +933,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                   value: (_userTokens * 0.6) / 300,
                   backgroundColor: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.3),
+                  ).colorScheme.onSurface.withValues(alpha: 0.3),
                   valueColor: AlwaysStoppedAnimation<Color>(
                     isDark ? const Color(0xFF9C27B0) : const Color(0xFF7209b7),
                   ),
@@ -960,7 +956,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2),
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
         ),
       ),
       child: Column(
@@ -994,7 +990,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                       vertical: 1,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.green.withOpacity(0.1),
+                      color: Colors.green.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: const Text(
@@ -1018,7 +1014,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
             height: 80,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(8),
             ),
             child: CustomPaint(
@@ -1039,7 +1035,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                   fontSize: 9,
                   color: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.6),
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
               Text(
@@ -1048,7 +1044,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                   fontSize: 9,
                   color: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.6),
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
               Text(
@@ -1057,7 +1053,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                   fontSize: 9,
                   color: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.6),
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
               Text(
@@ -1066,7 +1062,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                   fontSize: 9,
                   color: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.6),
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
               Text(
@@ -1075,7 +1071,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                   fontSize: 9,
                   color: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.6),
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
             ],
@@ -1097,7 +1093,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
         border: Border.all(
           color: isDark
               ? const Color(0xFF4A4530)
-              : const Color(0xFFFFE082).withOpacity(0.5),
+              : const Color(0xFFFFE082).withValues(alpha: 0.5),
         ),
       ),
       child: Column(
@@ -1169,9 +1165,9 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -1201,7 +1197,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
@@ -1238,7 +1234,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: message.isError
-              ? Colors.red.withOpacity(0.1)
+              ? Colors.red.withValues(alpha: 0.1)
               : isUser
               ? (isDark ? const Color(0xFF6C63FF) : const Color(0xFF4361ee))
               : Theme.of(context).cardColor,
@@ -1250,7 +1246,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Theme.of(context).shadowColor.withOpacity(0.1),
+              color: Theme.of(context).shadowColor.withValues(alpha: 0.1),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
@@ -1272,7 +1268,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                             : isUser
                             ? Colors.white
                             : Colors.black87)
-                        .withOpacity(0.7),
+                        .withValues(alpha: 0.7),
               ),
             ),
           ],
@@ -1435,12 +1431,12 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: color.withOpacity(0.1),
+        backgroundColor: color.withValues(alpha: 0.1),
         foregroundColor: color,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: color.withOpacity(0.3)),
+          side: BorderSide(color: color.withValues(alpha: 0.3)),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
@@ -1486,7 +1482,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
         color: Theme.of(context).cardColor,
         border: Border(
           top: BorderSide(
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2),
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -1584,9 +1580,9 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: color.withOpacity(0.3)),
+            border: Border.all(color: color.withValues(alpha: 0.3)),
           ),
           child: Text(
             text,
@@ -1623,7 +1619,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF4361ee).withOpacity(0.1),
+                    color: const Color(0xFF4361ee).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -1676,7 +1672,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey.withOpacity(0.3)),
+                    border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
@@ -1700,7 +1696,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                         height: 200,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.1),
+                          color: Colors.grey.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Center(
@@ -1784,7 +1780,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                       child: Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.green.withOpacity(0.1),
+                          color: Colors.green.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Column(
@@ -1803,7 +1799,7 @@ class _FinanceAssistantHomeState extends State<FinanceAssistantHome> {
                       child: Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.blue.withOpacity(0.1),
+                          color: Colors.blue.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Column(

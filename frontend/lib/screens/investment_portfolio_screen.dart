@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import '../models/transaction.dart';
 
@@ -124,7 +124,7 @@ class _InvestmentPortfolioScreenState extends State<InvestmentPortfolioScreen> {
           borderRadius: BorderRadius.circular(_fabActive ? 29 : 16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.25),
+              color: Colors.black.withValues(alpha: .25),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -167,7 +167,7 @@ class _InvestmentPortfolioScreenState extends State<InvestmentPortfolioScreen> {
               end: Alignment.bottomRight,
               colors: [
                 totalProfit >= 0 ? Colors.green : Colors.red,
-                (totalProfit >= 0 ? Colors.green : Colors.red).withOpacity(0.8),
+                (totalProfit >= 0 ? Colors.green : Colors.red).withValues(alpha: 0.8),
               ],
             ),
           ),
@@ -201,7 +201,7 @@ class _InvestmentPortfolioScreenState extends State<InvestmentPortfolioScreen> {
                   Container(
                     width: 1,
                     height: 40,
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                   ),
                   _buildPortfolioMetric(
                     totalProfit >= 0 ? 'Profit' : 'Loss',
@@ -221,7 +221,7 @@ class _InvestmentPortfolioScreenState extends State<InvestmentPortfolioScreen> {
       children: [
         Text(
           label,
-          style: TextStyle(color: Colors.white.withOpacity(0.9), fontSize: 14),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14),
         ),
         const SizedBox(height: 4),
         Text(
@@ -385,7 +385,7 @@ class _InvestmentPortfolioScreenState extends State<InvestmentPortfolioScreen> {
                     decoration: BoxDecoration(
                       color: _getInvestmentTypeColor(
                         investment.type,
-                      ).withOpacity(0.1),
+                      ).withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
@@ -473,7 +473,7 @@ class _InvestmentPortfolioScreenState extends State<InvestmentPortfolioScreen> {
               const SizedBox(height: 8),
               LinearProgressIndicator(
                 value: investment.profitPercentage / 100,
-                backgroundColor: Colors.grey.withOpacity(0.2),
+                backgroundColor: Colors.grey.withValues(alpha: 0.2),
                 valueColor: AlwaysStoppedAnimation<Color>(profitColor),
                 minHeight: 4,
               ),
@@ -597,7 +597,7 @@ class _InvestmentPortfolioScreenState extends State<InvestmentPortfolioScreen> {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<InvestmentType>(
-                  value: _selectedType,
+                  initialValue: _selectedType,
                   decoration: const InputDecoration(
                     labelText: 'Investment Type',
                   ),

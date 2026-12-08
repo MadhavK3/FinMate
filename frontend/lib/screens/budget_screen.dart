@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/budget.dart';
 import '../services/database_service.dart';
 import '../widgets/budget_card.dart';
@@ -125,13 +125,13 @@ class _BudgetScreenState extends State<BudgetScreen> {
                         end: Alignment.bottomRight,
                         colors: [
                           Theme.of(context).primaryColor,
-                          Theme.of(context).primaryColor.withOpacity(0.8),
+                          Theme.of(context).primaryColor.withValues(alpha: 0.8),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
+                          color: Colors.black.withValues(alpha: 0.1),
                           blurRadius: 8,
                           offset: const Offset(0, 4),
                         ),
@@ -174,7 +174,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                           value: _totalBudget > 0
                               ? _totalSpent / _totalBudget
                               : 0,
-                          backgroundColor: Colors.white.withOpacity(0.3),
+                          backgroundColor: Colors.white.withValues(alpha: 0.3),
                           valueColor: AlwaysStoppedAnimation<Color>(
                             _totalSpent > _totalBudget
                                 ? Colors.red
@@ -230,7 +230,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
         Text(
           title,
           style: TextStyle(
-            color: color.withOpacity(0.8),
+            color: color.withValues(alpha: 0.8),
             fontSize: 12,
             fontWeight: FontWeight.w500,
           ),

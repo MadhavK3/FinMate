@@ -4,7 +4,8 @@ import json
 from datetime import datetime
 import random
 from backend.config import GEMINI_API_KEY
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 CACHE_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "daily_tip_cache.json")
 
@@ -66,8 +67,7 @@ def generate_daily_tip(user_context: Optional[str] = None, category: str = "gene
         return cache_tip(tip)
 
     try:
-        genai.configure(api_key=GEMINI_API_KEY)
-        model = genai.GenerativeModel("gemini-1.5-flash")
+        client = genai.Client(api_key=GEMINI_API_KEY)
         
         # Create varied prompts for different days
         day_of_week = datetime.utcnow().weekday()
@@ -85,9 +85,10 @@ def generate_daily_tip(user_context: Optional[str] = None, category: str = "gene
         if user_context:
             prompt += f" Context: {user_context}"
 
-        response = model.generate_content(
-            prompt, 
-            generation_config=genai.types.GenerationConfig(max_output_tokens=80)
+        response = client.models.generate_content(
+            model="gemini-1.5-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(max_output_tokens=80),
         )
         tip_text = response.text.strip()
         return cache_tip(tip_text)
@@ -110,8 +111,7 @@ def _generate_varied_tip(user_context: Optional[str] = None, category: str = "ge
         }
 
     try:
-        genai.configure(api_key=GEMINI_API_KEY)
-        model = genai.GenerativeModel("gemini-1.5-flash")
+        client = genai.Client(api_key=GEMINI_API_KEY)
         
         # Category-specific prompts
         category_prompts = {
@@ -128,9 +128,10 @@ def _generate_varied_tip(user_context: Optional[str] = None, category: str = "ge
         if user_context:
             prompt += f" Context: {user_context}"
 
-        response = model.generate_content(
-            prompt, 
-            generation_config=genai.types.GenerationConfig(max_output_tokens=80)
+        response = client.models.generate_content(
+            model="gemini-1.5-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(max_output_tokens=80),
         )
         tip_text = response.text.strip()
         

@@ -8,14 +8,18 @@
 
 Built with **Flutter**, **FastAPI**, and **Google Gemini** — *Created in 2nd Year*
 
-[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev/)
-[![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev/)
-[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://aistudio.google.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+[![made-with-flutter](https://img.shields.io/badge/Made%20with-Flutter-1f425f.svg)](https://flutter.dev/)
+[![made-with-dart](https://img.shields.io/badge/Made%20with-Dart-1f425f.svg)](https://dart.dev/)
+[![made-with-python](https://img.shields.io/badge/Made%20with-Python-1f425f.svg)](https://www.python.org/)
+[![made-with-fastapi](https://img.shields.io/badge/Made%20with-FastAPI-1f425f.svg)](https://fastapi.tiangolo.com/)
+[![Google Gemini](https://img.shields.io/badge/Powered%20by-Google%20Gemini-8E75B2.svg)](https://aistudio.google.com/)
+[![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Open Source Love svg1](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/ellerbrock/open-source-badges/)
 
 [About](#-about-the-project) •
+[Screenshots](#screenshots) •
 [Features](#-features) •
 [Architecture](#-architecture) •
 [Quick Start](#-quick-start) •
@@ -36,6 +40,26 @@ Managing expenses across multiple apps, manually logging every transaction, and 
 - **Smart Automation:** On Android, FinMate can parse bank SMS alerts to auto-import transactions, reducing manual entry.
 - **AI-First Guidance:** Powered by **Google Gemini** via a FastAPI backend, FinMate provides conversational financial Q&A, spending summaries, and daily AI-generated financial tips.
 - **Cross-Platform & Privacy-Aware:** Runs on Android, Web, and Windows Desktop with local SQLite storage and biometric/local authentication support.
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.webp" alt="Dashboard" width="18%" />
+  <img src="docs/screenshots/spending-overview.webp" alt="Spending Overview" width="18%" />
+  <img src="docs/screenshots/ai-insights.webp" alt="AI Financial Insights" width="18%" />
+  <img src="docs/screenshots/ai-chat.webp" alt="AI Chat" width="18%" />
+  <img src="docs/screenshots/investments.webp" alt="Investment Portfolio" width="18%" />
+</p>
+
+| Screen | Description |
+| :--- | :--- |
+| **Dashboard** | Balance, expenses, quick actions, and spending summary |
+| **Spending Overview** | Category-wise spending breakdown and progress bars |
+| **AI Insights** | AI-generated financial alerts and savings tips |
+| **AI Chat** | Conversational finance assistant with Excel/CSV export |
+| **Investments** | Portfolio value, holdings, and profit/loss tracking |
 
 ---
 
@@ -222,6 +246,15 @@ Once the backend is running:
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)
 - [Changelog](CHANGELOG.md)
+
+---
+
+## Team
+
+- Madhav Khobare
+- Om Bharambe
+- Atharva Lokhande
+- Sidhant Mattoo
 
 ---
 

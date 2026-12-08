@@ -1,7 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, TargetPlatform;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/message.dart';
@@ -22,7 +20,7 @@ class AppState extends ChangeNotifier {
   ConnectionStatus _connectionStatus = ConnectionStatus.checking;
   int _userTokens = 150;
   AppTheme _currentTheme = AppTheme.light;
-  List<NiftyDataPoint> _niftyData = [];
+  final List<NiftyDataPoint> _niftyData = [];
 
   // Getters
   List<Message> get messages => _messages;
@@ -102,13 +100,10 @@ class AppState extends ChangeNotifier {
   }
 
   String _backendHost() {
-    if (kIsWeb) return 'localhost';
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.android:
-        return '10.0.2.2';
-      default:
-        return 'localhost';
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      return '10.0.2.2';
     }
+    return '127.0.0.1';
   }
 
   String backendBaseUrl() => 'http://${_backendHost()}:8000';

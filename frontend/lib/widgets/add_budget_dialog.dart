@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../models/budget.dart';
 
@@ -81,7 +81,7 @@ class _AddBudgetDialogState extends State<AddBudgetDialog> {
 
                   if (!_useCustomCategory) ...[
                     DropdownButtonFormField<String>(
-                      value: _selectedCategory,
+                      initialValue: _selectedCategory,
                       decoration: InputDecoration(
                         hintText: 'Select a category',
                         border: OutlineInputBorder(

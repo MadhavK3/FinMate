@@ -81,6 +81,8 @@ dependencies:
   timeago: ^3.7.0
 
 
+  material_ui: any
+  path: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
