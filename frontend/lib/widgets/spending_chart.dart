@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SpendingChartWidget extends StatelessWidget {
   const SpendingChartWidget({super.key});
@@ -22,7 +22,7 @@ class SpendingChartWidget extends StatelessWidget {
     return Column(
       children: [
         // Pie Chart representation (simplified as progress bars)
-        Container(
+        SizedBox(
           height: 150,
           child: Row(
             children: _spendingData.map((data) {
@@ -137,7 +137,7 @@ class SpendingChartWidget extends StatelessWidget {
           const SizedBox(height: 4),
           LinearProgressIndicator(
             value: percentage,
-            backgroundColor: Colors.grey.withOpacity(0.2),
+            backgroundColor: Colors.grey.withValues(alpha: 0.2),
             valueColor: AlwaysStoppedAnimation<Color>(data.color),
             minHeight: 6,
           ),

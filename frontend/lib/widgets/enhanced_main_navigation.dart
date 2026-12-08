@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/navigation_state.dart';
 import '../screens/dashboard_screen.dart';
@@ -89,13 +89,7 @@ class _EnhancedMainNavigationState extends State<EnhancedMainNavigation> {
     return Consumer<NavigationState>(
       builder: (context, navigationState, child) {
         final currentItem = _navigationItems[navigationState.currentIndex];
-        final isWideScreen = MediaQuery.of(context).size.width >= 1024;
-
-        if (isWideScreen) {
-          return _buildDesktopLayout(navigationState);
-        } else {
-          return _buildMobileLayout(navigationState, currentItem);
-        }
+        return _buildMobileLayout(navigationState, currentItem);
       },
     );
   }
@@ -113,7 +107,7 @@ class _EnhancedMainNavigationState extends State<EnhancedMainNavigation> {
               color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 10,
                   offset: const Offset(2, 0),
                 ),
@@ -133,7 +127,7 @@ class _EnhancedMainNavigationState extends State<EnhancedMainNavigation> {
                           gradient: LinearGradient(
                             colors: [
                               Theme.of(context).primaryColor,
-                              Theme.of(context).primaryColor.withOpacity(0.8),
+                              Theme.of(context).primaryColor.withValues(alpha: 0.8),
                             ],
                           ),
                           borderRadius: BorderRadius.circular(15),
@@ -178,7 +172,7 @@ class _EnhancedMainNavigationState extends State<EnhancedMainNavigation> {
                           selected: isSelected,
                           selectedTileColor: Theme.of(
                             context,
-                          ).primaryColor.withOpacity(0.1),
+                          ).primaryColor.withValues(alpha: 0.1),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -214,7 +208,7 @@ class _EnhancedMainNavigationState extends State<EnhancedMainNavigation> {
                       CircleAvatar(
                         backgroundColor: Theme.of(
                           context,
-                        ).primaryColor.withOpacity(0.1),
+                        ).primaryColor.withValues(alpha: 0.1),
                         child: Icon(
                           Icons.person,
                           color: Theme.of(context).primaryColor,

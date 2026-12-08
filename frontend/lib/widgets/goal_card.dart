@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/financial_goal.dart';
 
 class GoalCard extends StatelessWidget {
@@ -9,13 +9,13 @@ class GoalCard extends StatelessWidget {
   final VoidCallback? onUpdateProgress;
 
   const GoalCard({
-    Key? key,
+    super.key,
     required this.goal,
     this.onTap,
     this.onEdit,
     this.onDelete,
     this.onUpdateProgress,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +87,7 @@ class GoalCard extends StatelessWidget {
                   Text(
                     goal.description!,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurface.withOpacity(0.7),
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -122,7 +122,7 @@ class GoalCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     LinearProgressIndicator(
                       value: progress > 1.0 ? 1.0 : progress,
-                      backgroundColor: theme.colorScheme.surfaceVariant,
+                      backgroundColor: theme.colorScheme.surfaceContainerHighest,
                       valueColor: AlwaysStoppedAnimation<Color>(
                         isCompleted ? Colors.green : theme.primaryColor,
                       ),
@@ -142,7 +142,7 @@ class GoalCard extends StatelessWidget {
                         Text(
                           'of \$${goal.targetAmount.toStringAsFixed(2)}',
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurface.withOpacity(0.7),
+                            color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                           ),
                         ),
                       ],
@@ -156,7 +156,7 @@ class GoalCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceVariant.withOpacity(0.5),
+                    color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Column(

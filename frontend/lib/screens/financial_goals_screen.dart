@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/financial_goal.dart';
 import '../services/database_service.dart';
 import '../widgets/goal_card.dart';
@@ -121,7 +121,7 @@ class _FinancialGoalsScreenState extends State<FinancialGoalsScreen> {
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
+                          color: Colors.black.withValues(alpha: 0.1),
                           blurRadius: 8,
                           offset: const Offset(0, 4),
                         ),
@@ -169,10 +169,10 @@ class _FinancialGoalsScreenState extends State<FinancialGoalsScreen> {
                           value: _totalTargetAmount > 0
                               ? _totalCurrentAmount / _totalTargetAmount
                               : 0,
-                          backgroundColor: Colors.white.withOpacity(0.3),
+                          backgroundColor: Colors.white.withValues(alpha: 0.3),
                           valueColor: AlwaysStoppedAnimation<Color>(
                             _activeGoals.isEmpty
-                                ? Colors.white.withOpacity(0.5)
+                                ? Colors.white.withValues(alpha: 0.5)
                                 : Colors.white,
                           ),
                         ),
@@ -243,7 +243,7 @@ class _FinancialGoalsScreenState extends State<FinancialGoalsScreen> {
         Text(
           title,
           style: TextStyle(
-            color: color.withOpacity(0.8),
+            color: color.withValues(alpha: 0.8),
             fontSize: 12,
             fontWeight: FontWeight.w500,
           ),

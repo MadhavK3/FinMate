@@ -48,6 +48,8 @@ class NotificationService {
     );
   }
 
+  static Future<void> showTestNotification() => ensurePermissionThenTest();
+
   Future<void> scheduleReminder({
     required int id,
     required String title,

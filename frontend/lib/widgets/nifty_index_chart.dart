@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 /// Simple sparkline-like Nifty 50 mock chart (no API yet)
@@ -59,7 +59,7 @@ class NiftyIndexChart extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(.1),
+                    color: color.withValues(alpha: .1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
@@ -140,7 +140,7 @@ class _SparklinePainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [color.withOpacity(.25), Colors.transparent],
+        colors: [color.withValues(alpha: .25), Colors.transparent],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
 
     canvas.drawPath(fillPath, fillPaint);

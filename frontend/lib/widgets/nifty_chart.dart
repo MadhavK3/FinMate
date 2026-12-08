@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../providers/app_state.dart';
 
 class NiftyChart extends StatelessWidget {
@@ -18,7 +18,7 @@ class NiftyChart extends StatelessWidget {
     final firstValue = values.first;
     final isPositive = lastValue >= firstValue;
 
-    return Container(
+    return SizedBox(
       height: 120,
       child: Column(
         children: [

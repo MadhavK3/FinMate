@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../models/financial_goal.dart';
 
@@ -138,7 +138,7 @@ class _AddGoalDialogState extends State<AddGoalDialog> {
                     _buildLabel('Category'),
                     if (!_useCustomCategory) ...[
                       DropdownButtonFormField<String>(
-                        value: _selectedCategory,
+                        initialValue: _selectedCategory,
                         decoration: _buildInputDecoration('Select a category'),
                         items: _predefinedCategories.map((category) {
                           return DropdownMenuItem<String>(
@@ -303,10 +303,10 @@ class _AddGoalDialogState extends State<AddGoalDialog> {
                         width: double.infinity,
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.green.withOpacity(0.1),
+                          color: Colors.green.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                            color: Colors.green.withOpacity(0.3),
+                            color: Colors.green.withValues(alpha: 0.3),
                           ),
                         ),
                         child: Column(

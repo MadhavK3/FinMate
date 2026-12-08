@@ -89,7 +89,7 @@ class SmsImportService {
         date: date,
         type: TransactionType.expense,
         category: category,
-        description: body.length > 120 ? body.substring(0, 120) + '...' : body,
+        description: body.length > 120 ? '${body.substring(0, 120)}...' : body,
       ),
     );
     return results;
@@ -109,8 +109,9 @@ class SmsImportService {
     final mLower = merchant.toLowerCase();
     bool any(List<String> words) =>
         words.any((w) => mLower.contains(w) || lowerBody.contains(w));
-    if (any(['uber', 'ola', 'rapido', 'metro', 'bus', 'cab', 'train']))
+    if (any(['uber', 'ola', 'rapido', 'metro', 'bus', 'cab', 'train'])) {
       return 'Transport';
+    }
     if (any([
       'coffee',
       'cafe',
@@ -119,12 +120,14 @@ class SmsImportService {
       'food',
       'swiggy',
       'zomato',
-    ]))
+    ])) {
       return 'Food';
+    }
     if (any(['netflix', 'prime', 'spotify', 'movie'])) return 'Entertainment';
     if (any(['pharma', 'chemist', 'medical', 'hospital'])) return 'Healthcare';
-    if (any(['amazon', 'flipkart', 'myntra', 'store', 'bazaar']))
+    if (any(['amazon', 'flipkart', 'myntra', 'store', 'bazaar'])) {
       return 'Shopping';
+    }
     if (any(['electricity', 'dth', 'bill', 'recharge'])) return 'Bills';
     return 'Other';
   }
